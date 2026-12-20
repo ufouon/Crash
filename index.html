@@ -791,7 +791,7 @@
     <button class="license-close" id="licenseClose" type="button" aria-label="Close">×</button>
     <p class="license-message" id="licenseMessage"><strong>🔑 کد لایسنس (License) اختصاصی خود را در بخش مربوطه الصاق (Paste) کنید.</strong></p>
     <div class="license-actions">
-      <a class="license-action buy" href="#" id="buyLicense">خرید اشتراک 💳</a>
+      <a class="license-action buy" href="./subscription.html" id="buyLicense">خرید اشتراک 💳</a>
       <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">پشتیبانی 📨</a>
     </div>
     <p class="license-code-label"><strong>🔑 کد لایسنس (License): <span class="required-star" aria-label="اجباری">*</span></strong></p>
@@ -937,9 +937,6 @@
   licenseClose.addEventListener('click', closeLicenseModal);
   licenseModal.addEventListener('click', function (event) {
     if (event.target === licenseModal) closeLicenseModal();
-  });
-  buyLicense.addEventListener('click', function (event) {
-    event.preventDefault();
   });
   var licenseCode = document.getElementById('licenseCode');
   var licensePaste = document.getElementById('licensePaste');
