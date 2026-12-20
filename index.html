@@ -43,8 +43,12 @@
   body {
     font-family: var(--font);
     color: var(--text);
-    background-color: var(--bg);
-    background-image: radial-gradient(46rem 26rem at 50% -12%, rgba(var(--violet), 0.17), transparent 70%);
+    background-color: #170226;
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgba(116, 35, 168, 0.34), transparent 42%),
+      radial-gradient(ellipse at 82% 78%, rgba(67, 18, 105, 0.28), transparent 46%),
+      radial-gradient(ellipse at 52% 42%, rgba(48, 4, 84, 0.82), transparent 72%),
+      linear-gradient(145deg, #210331 0%, #300454 48%, #12001f 100%);
     background-attachment: fixed;
     min-height: 100vh;
     min-height: 100dvh;
@@ -57,6 +61,21 @@
     justify-content: center;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.22) 0.55px, transparent 0.7px),
+      linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.025) 48%, transparent 70%);
+    background-size: 7px 7px, 100% 100%;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
   }
 
   .app {
@@ -706,7 +725,7 @@
 <div class="license-modal" id="licenseModal" hidden>
   <div class="license-dialog" role="dialog" aria-modal="true" aria-labelledby="licenseMessage">
     <button class="license-close" id="licenseClose" type="button" aria-label="Close">×</button>
-    <p class="license-message" id="licenseMessage">⚠️ برای ادامه، لطفاً اشتراک BOT4WIN خود را فعال کنید.</p>
+    <p class="license-message" id="licenseMessage">برای ادامه، <strong>🔑 کد لایسنس (License)</strong> اختصاصی خود را در بخش مربوطه الصاق (Paste) کنید.</p>
     <div class="license-actions">
       <a class="license-action buy" href="#" id="buyLicense">خرید اشتراک 💳</a>
       <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">پشتیبانی 📨</a>
