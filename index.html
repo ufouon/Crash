@@ -529,6 +529,64 @@
     text-align: right;
     font-size: 0.8rem;
   }
+
+  .license-check {
+    width: 100%;
+    height: 2.45rem;
+    margin-top: 0.5rem;
+    border: 1px solid rgba(255,154,77,0.12);
+    border-radius: 0.65rem;
+    color: rgba(255,255,255,0.55);
+    background: rgba(255,255,255,0.015);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: not-allowed;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .license-check.ready {
+    color: #fff5ec;
+    border-color: rgba(255,154,77,0.46);
+    background: linear-gradient(135deg, rgba(252,115,3,0.28), rgba(92,43,17,0.24));
+    box-shadow: inset 0 1px 0 rgba(255,190,140,0.14), 0 4px 14px rgba(252,115,3,0.07);
+    cursor: pointer;
+  }
+  .license-check:disabled { opacity: 1; }
+  .license-check.loading {
+    color: #fff5ec;
+    border-color: rgba(255,154,77,0.46);
+    background: linear-gradient(135deg, rgba(252,115,3,0.28), rgba(92,43,17,0.24));
+    cursor: wait;
+  }
+  .license-check.error {
+    color: #ff6b72;
+    border-color: rgba(248,90,100,0.48);
+    background: rgba(239,68,68,0.09);
+    box-shadow: inset 0 1px 0 rgba(255,160,160,0.06);
+    cursor: default;
+  }
+  .license-check.shake { animation: licenseFieldShake 500ms ease-in-out; }
+  @keyframes licenseFieldShake {
+    0%, 100% { transform: translateX(0); filter: blur(0); }
+    15% { transform: translateX(-4px); filter: blur(0.7px); }
+    30% { transform: translateX(4px); filter: blur(1px); }
+    45% { transform: translateX(-3px); filter: blur(0.8px); }
+    60% { transform: translateX(3px); filter: blur(0.6px); }
+    75% { transform: translateX(-1.5px); filter: blur(0.3px); }
+  }
+  .license-check-dots span {
+    display: inline-block;
+    animation: licenseCheckDot 0.75s ease-in-out infinite;
+  }
+  .license-check-dots span:nth-child(2) { animation-delay: 0.14s; }
+  .license-check-dots span:nth-child(3) { animation-delay: 0.28s; }
+  @keyframes licenseCheckDot {
+    0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-4px); }
+  }
   .license-action {
     display: flex;
     min-height: 2.5rem;
@@ -735,6 +793,7 @@
       <input id="licenseCode" type="text" inputmode="text" autocomplete="off" placeholder="کد لایسنس را وارد کنید" aria-label="License code">
       <button class="license-paste" id="licensePaste" type="button">Paste</button>
     </div>
+    <button class="license-check" id="licenseCheck" type="button" disabled>بررسی</button>
   </div>
 </div>
 
@@ -887,6 +946,40 @@
       licenseCode.focus();
       licenseCode.select();
     }
+  });
+
+  var licenseCheck = document.getElementById('licenseCheck');
+  var licenseCheckTimer = null;
+
+  function updateLicenseCheckState() {
+    if (licenseCheckTimer) return;
+    var hasCode = licenseCode.value.trim().length > 0;
+    licenseCheck.disabled = !hasCode;
+    licenseCheck.classList.toggle('ready', hasCode);
+    licenseCheck.classList.remove('error', 'shake');
+    licenseCheck.textContent = 'بررسی';
+  }
+
+  licenseCode.addEventListener('input', updateLicenseCheckState);
+  licenseCheck.addEventListener('click', function () {
+    if (!licenseCode.value.trim() || licenseCheckTimer) return;
+
+    licenseCheck.disabled = true;
+    licenseCheck.classList.remove('ready', 'error', 'shake');
+    licenseCheck.classList.add('loading');
+    licenseCheck.innerHTML = '<span class="license-check-dots" aria-label="در حال بررسی"><span>.</span><span>.</span><span>.</span></span>';
+
+    licenseCheckTimer = setTimeout(function () {
+      licenseCheckTimer = null;
+      licenseCheck.classList.remove('loading');
+      licenseCheck.classList.add('error');
+      licenseCheck.textContent = 'کد لایسنس یافت نشد';
+      void licenseCheck.offsetWidth;
+      licenseCheck.classList.add('shake');
+      setTimeout(function () {
+        licenseCheck.classList.remove('shake');
+      }, 520);
+    }, 2000);
   });
 
   // Ping is intentionally shown as unavailable.
