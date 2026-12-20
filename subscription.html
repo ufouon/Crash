@@ -6,26 +6,47 @@
 <meta name="color-scheme" content="dark">
 <title>خرید اشتراک — BOT4WIN Crash</title>
 <style>
-:root{--text:#f4f2f8;--soft:#aaa4b8;--orange:#fc7303;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);--ease:cubic-bezier(.22,.61,.36,1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--text:#f4f2f8;--soft:#aaa4b8;--orange:#fc7303;--line:rgba(255,255,255,.09);--ease:cubic-bezier(.22,.61,.36,1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#080012;color:var(--text)}
-body{min-height:100vh;min-height:100dvh;padding:clamp(22px,5vh,48px) 16px;display:flex;justify-content:center;align-items:center;background-image:radial-gradient(ellipse at 16% 12%,rgba(73,24,112,.12),transparent 40%),radial-gradient(ellipse at 84% 82%,rgba(48,12,82,.10),transparent 44%),linear-gradient(145deg,#0b0018 0%,#07000f 52%,#030007 100%)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(220,195,255,.3) .7px,transparent .95px),radial-gradient(rgba(150,105,205,.18) .55px,transparent .9px);background-size:6px 6px,13px 13px}
-.wrap{position:relative;width:min(100%,460px);margin:auto}
-header{text-align:center;margin-bottom:26px}
-.logo{display:block;width:min(62vw,240px);height:auto;margin:0 auto 12px;filter:drop-shadow(0 5px 18px rgba(139,109,240,.18))}
-.eyebrow{margin:0;color:var(--soft);font-size:.76rem;letter-spacing:.18em}
-h1{margin:18px 0 8px;font-size:1.55rem;font-weight:750}
-.sub{margin:0;color:var(--soft);font-size:.9rem;line-height:1.8}
-.panel{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.notice{padding:14px;border:1px solid rgba(252,115,3,.32);border-radius:12px;background:rgba(252,115,3,.08);color:#ffe8d7;font-size:.88rem;line-height:1.9;text-align:center}
-.actions{display:grid;gap:10px;margin-top:18px}
-.action{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:11px;color:var(--text);background:rgba(255,255,255,.055);font:inherit;font-weight:650;text-decoration:none;transition:transform .18s var(--ease),background .2s}
-.action:active{transform:scale(.985)}
+body{min-height:100vh;min-height:100dvh;padding:28px 16px 36px;background-image:radial-gradient(ellipse at 16% 12%,rgba(73,24,112,.12),transparent 40%),radial-gradient(ellipse at 84% 82%,rgba(48,12,82,.10),transparent 44%),linear-gradient(145deg,#0b0018 0%,#07000f 52%,#030007 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(220,195,255,.3) .7px,transparent .95px),radial-gradient(rgba(150,105,205,.18) .55px,transparent .9px);background-size:6px 6px,13px 13px}
+.wrap{position:relative;z-index:1;width:min(100%,520px);margin:0 auto}
+header{text-align:center;margin:0 0 25px}
+.logo{display:block;width:min(62vw,230px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 5px 18px rgba(139,109,240,.18))}
+.eyebrow{margin:0;color:var(--soft);font-size:.73rem;letter-spacing:.18em}
+h1{margin:15px 0 7px;font-size:1.55rem;font-weight:800}
+.sub{margin:0;color:var(--soft);font-size:.88rem;line-height:1.9}
+.section-title{margin:0 0 13px;font-size:1rem;font-weight:750}
+.plans{display:grid;gap:12px}
+.plan{position:relative;padding:17px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
+.plan.pro{border-color:rgba(115,153,255,.34);background:linear-gradient(135deg,rgba(74,105,190,.13),rgba(255,255,255,.035))}
+.plan.elite{border-color:rgba(252,115,3,.35);background:linear-gradient(135deg,rgba(252,115,3,.11),rgba(255,255,255,.035))}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.plan-name{font-size:1.02rem;font-weight:800}
+.plan-tag{font-size:.7rem;color:var(--soft);padding:5px 9px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.035)}
+.price{font-size:1.35rem;font-weight:850;letter-spacing:-.02em;direction:rtl}
+.usdt{margin-top:3px;color:var(--soft);font-size:.8rem;direction:ltr;text-align:right}
+.details{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);color:#d8d3e2;font-size:.82rem}
+.details strong{color:#fff;margin-inline-start:4px}
+.payment{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.payment-title{margin:0 0 8px;font-size:1rem;font-weight:800}
+.payment-intro{margin:0 0 14px;color:var(--soft);font-size:.83rem;line-height:1.9}
+.note{padding:12px 13px;border:1px solid rgba(252,115,3,.27);border-radius:11px;background:rgba(252,115,3,.07);font-size:.82rem;line-height:1.95}
+.note strong{color:#ffe0c8}
+.note ul{margin:6px 0 0;padding-right:18px}
+.wallet-label{margin:17px 0 7px;font-size:.83rem;font-weight:750}
+.wallet{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(0,0,0,.2);direction:ltr}
+.wallet code{flex:1;min-width:0;overflow-wrap:anywhere;color:#f5e9ff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.75rem;line-height:1.7}
+.copy{flex:none;padding:8px 11px;border:1px solid rgba(252,115,3,.36);border-radius:8px;color:#ffe8d7;background:rgba(252,115,3,.13);font:inherit;font-size:.75rem;cursor:pointer}
+.activation{margin:14px 0 0;text-align:center;color:#e8dff2;font-size:.84rem;font-weight:700}
+.actions{display:grid;gap:10px;margin-top:14px}
+.action{display:flex;align-items:center;justify-content:center;min-height:46px;padding:11px 15px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:rgba(255,255,255,.055);font:inherit;font-size:.85rem;font-weight:700;text-decoration:none;transition:transform .18s var(--ease)}
+.action:active,.copy:active{transform:scale(.985)}
 .action.primary{border-color:rgba(74,222,128,.38);background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(16,120,67,.14));color:#eafff0}
-.back{display:block;margin:20px auto 0;color:var(--soft);font-size:.83rem;text-align:center;text-decoration:none}
+.back{display:block;margin:20px auto 0;color:var(--soft);font-size:.82rem;text-align:center;text-decoration:none}
 footer{margin-top:22px;text-align:center;color:#80798e;font-size:.75rem}
-@media(min-width:600px){.panel{padding:24px}}
+@media(min-width:560px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.plan{padding:15px 13px}.plan-head{align-items:flex-start;flex-direction:column;gap:7px}.price{font-size:1.12rem}.usdt{font-size:.75rem}.details{gap:7px;flex-direction:column;font-size:.78rem}}
 </style>
 </head>
 <body>
@@ -33,17 +54,78 @@ footer{margin-top:22px;text-align:center;color:#80798e;font-size:.75rem}
 <header>
 <img class="logo" src="https://raw.githubusercontent.com/ufouon/Crash/main/Futuristic%20BOT4WIN%20Logo.png" alt="BOT4WIN">
 <p class="eyebrow">CRASH V.8</p>
-<h1>خرید اشتراک</h1>
-<p class="sub">برای فعال‌سازی دسترسی، از راهنمای خرید استفاده کنید.</p>
+<h1>تعرفه اشتراک ربات انفجار 💣</h1>
+<p class="sub">Individual Plan · پلن مناسب خود را انتخاب کنید.</p>
 </header>
-<section class="panel" aria-label="راهنمای خرید اشتراک">
-<div class="notice">صفحه خرید اشتراک با موفقیت باز شد.<br>جزئیات پلن‌ها و روش پرداخت در این بخش قرار می‌گیرند.</div>
+
+<section aria-labelledby="plansTitle">
+<h2 class="section-title" id="plansTitle">پلن‌های اشتراک</h2>
+<div class="plans">
+<article class="plan starter">
+<div class="plan-head"><span class="plan-name">🔸 Starter | پایه</span><span class="plan-tag">۳ روز دسترسی</span></div>
+<div class="price">۵٬۶۹۰٬۰۰۰ تومان</div>
+<div class="usdt">≈ 19 USDT</div>
+<div class="details"><span>مدت اشتراک: <strong>۳ روز</strong></span><span>کارمزد: <strong>۹٪</strong></span></div>
+</article>
+<article class="plan pro">
+<div class="plan-head"><span class="plan-name">🔹 Pro | حرفه‌ای</span><span class="plan-tag">۷ روز دسترسی</span></div>
+<div class="price">۱۱٬۵۹۰٬۰۰۰ تومان</div>
+<div class="usdt">≈ 39 USDT</div>
+<div class="details"><span>مدت اشتراک: <strong>۷ روز</strong></span><span>کارمزد: <strong>۵٪</strong></span></div>
+</article>
+<article class="plan elite">
+<div class="plan-head"><span class="plan-name">🔸 Elite | ویژه</span><span class="plan-tag">۱۴ روز دسترسی</span></div>
+<div class="price">۲۹٬۳۹۰٬۰۰۰ تومان</div>
+<div class="usdt">≈ 99 USDT</div>
+<div class="details"><span>مدت اشتراک: <strong>۱۴ روز</strong></span><span>کارمزد: <strong>۰٪</strong></span></div>
+</article>
+</div>
+</section>
+
+<section class="payment" aria-labelledby="paymentTitle">
+<h2 class="payment-title" id="paymentTitle">💳 روش پرداخت (Crypto Only)</h2>
+<p class="payment-intro">برای افزایش امنیت و سهولت در انجام تراکنش‌ها، پرداخت‌ها تنها از طریق ارزهای دیجیتال پذیرفته می‌شود.</p>
+<div class="note">
+<strong>🔹 نکات پرداخت:</strong>
+<ul>
+<li>پرداخت‌ها فقط از طریق ارز تتر (USDT) پذیرفته می‌شود.</li>
+<li>هنگام انتقال، حتماً شبکه <strong>BEP20 (BSC)</strong> را انتخاب کنید.</li>
+<li>مسئولیت هرگونه اشتباه در انتخاب شبکه و صحت آدرس ولت به عهده پرداخت‌کننده است.</li>
+</ul>
+</div>
+<p class="wallet-label">آدرس ولت تتر BEP20 (BSC):</p>
+<div class="wallet">
+<code id="walletAddress">0x6f4cCd74bEA6CC0aCfdF690dE2C2f3AC1455A35E</code>
+<button class="copy" id="copyWallet" type="button">کپی آدرس</button>
+</div>
+<p class="activation">⏳ زمان تقریبی فعال‌سازی: ۳۰ دقیقه</p>
 <div class="actions">
-<a class="action primary" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">ارتباط با پشتیبانی برای خرید</a>
+<a class="action primary" href="https://t.me/+Wdm7hn278Q80ZTgx" target="_blank" rel="noopener noreferrer">مشاهده راهنمای پرداخت</a>
+<a class="action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">ارتباط با پشتیبانی 📨</a>
 </div>
 </section>
 <a class="back" href="./index.html">بازگشت به صفحه اصلی</a>
 <footer>@Bot4WinPro</footer>
 </main>
+<script>
+(function(){
+var button=document.getElementById('copyWallet');
+var address=document.getElementById('walletAddress').textContent.trim();
+button.addEventListener('click',async function(){
+try{
+await navigator.clipboard.writeText(address);
+button.textContent='کپی شد ✓';
+}catch(error){
+var field=document.createElement('textarea');
+field.value=address;field.style.position='fixed';field.style.opacity='0';
+document.body.appendChild(field);field.select();
+try{document.execCommand('copy');button.textContent='کپی شد ✓';}
+catch(copyError){button.textContent='کپی ناموفق';}
+document.body.removeChild(field);
+}
+setTimeout(function(){button.textContent='کپی آدرس';},1800);
+});
+})();
+</script>
 </body>
 </html>
