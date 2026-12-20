@@ -12,7 +12,12 @@ html,body{margin:0;min-height:100%;background:#080012;color:var(--text)}
 body{min-height:100vh;min-height:100dvh;padding:28px 16px 36px;background-image:radial-gradient(ellipse at 16% 12%,rgba(73,24,112,.12),transparent 40%),radial-gradient(ellipse at 84% 82%,rgba(48,12,82,.10),transparent 44%),linear-gradient(145deg,#0b0018 0%,#07000f 52%,#030007 100%)}
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(220,195,255,.3) .7px,transparent .95px),radial-gradient(rgba(150,105,205,.18) .55px,transparent .9px);background-size:6px 6px,13px 13px}
 .wrap{position:relative;z-index:1;width:min(100%,520px);margin:0 auto}
-header{text-align:center;margin:0 0 25px}
+.home-button{position:absolute;top:0;right:0;z-index:2;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eee8ff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:background .18s,transform .18s var(--ease)}
+.home-button:hover{background:rgba(139,109,240,.16)}
+.home-button:active{transform:scale(.96)}
+.home-button:focus-visible{outline:2px solid #c9a8ff;outline-offset:3px}
+.home-button svg{width:20px;height:20px;display:block}
+header{text-align:center;margin:0 0 25px;padding-top:5px}
 .logo{display:block;width:min(62vw,230px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 5px 18px rgba(139,109,240,.18))}
 .eyebrow{margin:0;color:var(--soft);font-size:.73rem;letter-spacing:.18em}
 h1{margin:15px 0 7px;font-size:1.55rem;font-weight:800}
@@ -65,6 +70,9 @@ footer{margin-top:22px;text-align:center;color:#80798e;font-size:.75rem}
 </head>
 <body>
 <main class="wrap">
+<a class="home-button" href="./home.html" aria-label="رفتن به صفحه اصلی" title="صفحه اصلی">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+</a>
 <header>
 <img class="logo" src="https://raw.githubusercontent.com/ufouon/Crash/main/Futuristic%20BOT4WIN%20Logo.png" alt="BOT4WIN">
 <p class="eyebrow">CRASH V.8</p>
@@ -119,7 +127,6 @@ footer{margin-top:22px;text-align:center;color:#80798e;font-size:.75rem}
 <a class="action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">ارتباط با پشتیبانی 📨</a>
 </div>
 </section>
-<a class="back" href="./home.html">بازگشت به صفحه اصلی</a>
 
 <footer><a href="https://t.me/Bot4WinPro" target="_blank" rel="noopener noreferrer">@Bot4WinPro</a></footer>
 </main>
