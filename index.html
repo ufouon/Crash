@@ -1008,6 +1008,9 @@ body.page-leaving {
       if (isApproved) {
         licenseCheck.classList.add('success');
         licenseCheck.textContent = 'لایسنس با موفقیت تأیید شد ✅';
+        setTimeout(function () {
+          window.location.href = 'https://ufouon.github.io/CrashBot';
+        }, 900);
       } else {
         licenseCheck.classList.add('error', 'shake');
         licenseCheck.textContent = 'کد لایسنس یافت نشد';
