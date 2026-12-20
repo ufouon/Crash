@@ -423,6 +423,34 @@
     line-height: 1;
     cursor: pointer;
   }
+  .license-banner {
+    display: block;
+    width: calc(100% + 2.2rem);
+    max-width: none;
+    height: auto;
+    margin: -0.5rem -1.1rem 1rem;
+    border-radius: 0.9rem 0.9rem 0 0;
+    object-fit: cover;
+    box-shadow: 0 8px 26px rgba(252,115,3,0.12);
+  }
+  .license-dialog {
+    overflow: hidden;
+    padding-top: 2.7rem;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(252,115,3,0.19), transparent 66%),
+      linear-gradient(145deg, rgba(38,24,18,0.98), rgba(15,13,19,0.99) 68%);
+    border-color: rgba(252,145,72,0.5);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.5), 0 0 30px rgba(252,115,3,0.09), inset 0 1px 0 rgba(255,190,140,0.13);
+  }
+  .license-message {
+    padding: 0.85rem 0.75rem;
+    border: 1px solid rgba(255,145,61,0.36);
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, rgba(252,115,3,0.21), rgba(112,53,22,0.22));
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,190,140,0.14), 0 6px 20px rgba(252,115,3,0.06);
+  }
   .license-message {
     margin: 0 0 1.1rem;
     color: var(--text);
@@ -658,6 +686,7 @@
 <div class="license-modal" id="licenseModal" hidden>
   <div class="license-dialog" role="dialog" aria-modal="true" aria-labelledby="licenseMessage">
     <button class="license-close" id="licenseClose" type="button" aria-label="Close">×</button>
+    <img class="license-banner" src="https://raw.githubusercontent.com/ufouon/crash1/8bf6067f2e24548f8caaf86cc07bf905156040de/BOT4WIN%20Neon%20Plan%20Showcase.png" alt="BOT4WIN subscription plans">
     <p class="license-message" id="licenseMessage">🔒دسترسی این بخش نیاز به لایسنس فعال دارد.</p>
     <div class="license-actions">
       <a class="license-action buy" href="#" id="buyLicense">خرید اشتراک 💳</a>
