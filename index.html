@@ -401,7 +401,8 @@
   .license-dialog {
     position: relative;
     width: min(100%, 21rem);
-    padding: 2.5rem 1.1rem 1.15rem;
+    min-height: 28rem;
+    padding: 2.7rem 1.1rem 1.35rem;
     border: 1px solid rgba(252, 115, 3, 0.48);
     border-radius: 1.1rem;
     background: linear-gradient(145deg, rgba(48,28,18,0.97), rgba(20,17,23,0.98) 62%);
@@ -425,10 +426,35 @@
   }
   .license-message {
     margin: 0 0 1.1rem;
-    color: var(--text);
+    padding: 0.85rem 0.8rem;
+    border: 1px solid rgba(255,154,77,0.48);
+    border-radius: 0.8rem;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(252,115,3,0.25), rgba(92,43,17,0.24));
+    box-shadow: inset 0 1px 0 rgba(255,190,140,0.15), 0 5px 18px rgba(252,115,3,0.08);
     direction: rtl;
     font-size: 0.94rem;
+    font-weight: 600;
     line-height: 1.8;
+  }
+  .license-action.buy.attention {
+    animation: buyNudge 500ms ease-in-out 1;
+  }
+  @keyframes buyNudge {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    15% { transform: translateX(-3px) rotate(-1deg); }
+    30% { transform: translateX(3px) rotate(1deg); }
+    45% { transform: translateX(-2px) rotate(-0.7deg); }
+    60% { transform: translateX(2px) rotate(0.7deg); }
+    75% { transform: translateX(-1px) rotate(-0.3deg); }
+  }
+  .history-list li.license-lock .chip {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .history-list li.license-lock .chip:focus-visible {
+    outline: 2px solid rgba(255,154,77,0.85);
+    outline-offset: 3px;
   }
   .license-actions { display: flex; flex-direction: column; gap: 0.55rem; }
   .license-code-wrap {
@@ -645,13 +671,13 @@
   </section>
 
   <footer>
-    <div class="glass tg">
+    <a class="glass tg" href="https://t.me/Bot4WinPro" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
         <circle cx="12" cy="12" r="12" fill="#2AABEE"/>
         <path d="M5.4 11.9l11.1-4.3c.5-.2 1 .1.8.9l-1.9 8.9c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/>
       </svg>
       <span>@Bot4WinPro</span>
-    </div>
+    </a>
   </footer>
 </div>
 
@@ -661,11 +687,11 @@
     <p class="license-message" id="licenseMessage">🔒دسترسی این بخش نیاز به لایسنس فعال دارد.</p>
     <div class="license-actions">
       <a class="license-action buy" href="#" id="buyLicense">خرید اشتراک 💳</a>
-      <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">👨🏻‍💻 پشتیبانی</a>
+      <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">پشتیبانی 👨🏻‍💻</a>
     </div>
     <p class="license-code-label"><strong>🔑 کد لایسنس (License):</strong></p>
     <div class="license-code-wrap">
-      <input id="licenseCode" type="text" inputmode="text" autocomplete="off" placeholder="کد لایسنس را وارد کنید..." aria-label="License code">
+      <input id="licenseCode" type="text" inputmode="text" autocomplete="off" placeholder="کد لایسنس را وارد کنید" aria-label="License code">
       <button class="license-paste" id="licensePaste" type="button">Paste</button>
     </div>
   </div>
@@ -680,7 +706,7 @@
     under: { text: '🔴 Under -2', cls: 'red' }
   };
   var HISTORY_SIZE = 1;
-  var LOADING_MS = 1500;
+  var LOADING_MS = 2000;
   var COOLDOWN_MS = 3000;
   var ROW_MS = 380;
 
@@ -712,9 +738,12 @@
     li.className = 'license-lock';
     var clip = document.createElement('div');
     clip.className = 'clip';
-    var chip = document.createElement('div');
+    var chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'chip';
+    chip.setAttribute('aria-label', 'باز کردن پنجره لایسنس');
     chip.textContent = r.text || '🔒دسترسی این بخش نیاز به لایسنس فعال دارد.';
+    chip.addEventListener('click', openLicenseModal);
     clip.appendChild(chip);
     li.appendChild(clip);
     return li;
@@ -761,25 +790,47 @@
     resultText.innerHTML = 'Processing<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>';
   }
 
-  function showResult() {
-    resultBox.className = 'glass result';
-    resultText.className = 'result-text enter';
-    resultText.textContent = '❌ NONE';
-  }
-
   var licenseModal = document.getElementById('licenseModal');
   var licenseClose = document.getElementById('licenseClose');
   var buyLicense = document.getElementById('buyLicense');
+  var pendingModalTimer = null;
+
+  function openLicenseModal() {
+    if (pendingModalTimer) {
+      clearTimeout(pendingModalTimer);
+      pendingModalTimer = null;
+    }
+    licenseModal.hidden = false;
+    buyLicense.classList.remove('attention');
+    void buyLicense.offsetWidth;
+    buyLicense.classList.add('attention');
+    setTimeout(function () { buyLicense.classList.remove('attention'); }, 550);
+  }
+
+  function closeLicenseModal() {
+    licenseModal.hidden = true;
+    if (pendingModalTimer) {
+      clearTimeout(pendingModalTimer);
+      pendingModalTimer = null;
+    }
+    resultBox.className = 'glass result';
+    resultText.className = 'result-text';
+    resultText.textContent = '🤖 /Start';
+    btn.disabled = false;
+  }
 
   btn.addEventListener('click', function () {
-    showResult();
-    licenseModal.hidden = false;
+    if (pendingModalTimer) return;
+    btn.disabled = true;
+    showLoading();
+    pendingModalTimer = setTimeout(function () {
+      pendingModalTimer = null;
+      openLicenseModal();
+    }, 2000);
   });
-  licenseClose.addEventListener('click', function () {
-    licenseModal.hidden = true;
-  });
+  licenseClose.addEventListener('click', closeLicenseModal);
   licenseModal.addEventListener('click', function (event) {
-    if (event.target === licenseModal) licenseModal.hidden = true;
+    if (event.target === licenseModal) closeLicenseModal();
   });
   buyLicense.addEventListener('click', function (event) {
     event.preventDefault();
