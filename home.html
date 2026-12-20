@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>BOT4WIN — صفحه اصلی</title>
+<style>
+:root{--text:#f4f2f8;--soft:#aaa4b8;--line:rgba(255,255,255,.09);--ease:cubic-bezier(.22,.61,.36,1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080012;color:var(--text)}
+body{min-height:100vh;min-height:100dvh;padding:28px 16px 38px;background-image:radial-gradient(ellipse at 16% 12%,rgba(73,24,112,.12),transparent 40%),radial-gradient(ellipse at 84% 82%,rgba(48,12,82,.10),transparent 44%),linear-gradient(145deg,#0b0018 0%,#07000f 52%,#030007 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(220,195,255,.3) .7px,transparent .95px),radial-gradient(rgba(150,105,205,.18) .55px,transparent .9px);background-size:6px 6px,13px 13px}
+.wrap{position:relative;z-index:1;width:min(100%,520px);margin:0 auto}
+header{text-align:center;margin:8px 0 23px}
+.logo{display:block;width:min(64vw,245px);height:auto;margin:0 auto 12px;filter:drop-shadow(0 5px 18px rgba(139,109,240,.18))}
+.eyebrow{margin:0;color:var(--soft);font-size:.74rem;letter-spacing:.18em}
+h1{margin:15px 0 7px;font-size:1.55rem;font-weight:800}
+.subtitle{margin:0;color:var(--soft);font-size:.88rem;line-height:1.8}
+.actions{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 22px}
+.action{display:flex;align-items:center;justify-content:center;min-height:49px;padding:12px 16px;border:1px solid var(--line);border-radius:11px;color:var(--text);background:rgba(255,255,255,.055);font:inherit;font-size:.9rem;font-weight:750;text-decoration:none;transition:transform .18s var(--ease),background .2s}
+.action:active{transform:scale(.985)}
+.action.enter{border-color:rgba(135,215,253,.38);background:linear-gradient(180deg,rgba(96,205,252,.2),rgba(40,150,225,.1))}
+.action.buy{border-color:rgba(74,222,128,.38);background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(16,120,67,.14));color:#eafff0}
+.action.support{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.055)}
+.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
+.panel h2{margin:0 0 13px;font-size:1rem;font-weight:800}
+.description{font-size:.86rem;line-height:2;color:#e5e0ed}
+.description p{margin:0 0 12px}
+.results{display:grid;gap:8px;margin:10px 0 14px}
+.result{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035);direction:ltr;text-align:left;font-weight:750}
+.result.over{color:#86efac;border-color:rgba(74,222,128,.2);background:rgba(34,197,94,.07)}
+.result.under{color:#fca5a5;border-color:rgba(248,113,113,.2);background:rgba(239,68,68,.07)}
+.archive{display:block;margin:8px 0 16px;color:#d9caff;font-weight:750;text-decoration:none}
+.archive:hover{text-decoration:underline}
+.notes-title{margin:0 0 7px;font-weight:800}
+.notes{margin:0;padding-right:19px}
+.notes li{padding-right:2px;margin:3px 0}
+footer{margin-top:20px;text-align:center;color:#80798e;font-size:.75rem}
+footer a{color:inherit;text-decoration:none}
+@media(min-width:560px){.actions{grid-template-columns:repeat(3,minmax(0,1fr))}.action{font-size:.84rem}.panel{padding:21px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<img class="logo" src="https://raw.githubusercontent.com/ufouon/Crash/main/Futuristic%20BOT4WIN%20Logo.png" alt="BOT4WIN">
+<p class="eyebrow">BOT4WIN</p>
+<h1>به ربات انفجار 💣 خوش آمدید</h1>
+<p class="subtitle">ورود به ربات، مشاهده تعرفه اشتراک و ارتباط با پشتیبانی</p>
+</header>
+
+<nav class="actions" aria-label="دسترسی سریع">
+<a class="action enter" href="./index.html">ورود به ربات 💣</a>
+<a class="action buy" href="./subscription.html">خرید اشتراک 💳</a>
+<a class="action support" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">پشتیبانی 📨</a>
+</nav>
+
+<section class="panel" aria-labelledby="serviceTitle">
+<h2 id="serviceTitle">توضیحات سرویس ربات انفجار💣</h2>
+<div class="description">
+<p>این ربات با تحلیل داده‌های هر راند (HASH/MD5) و استفاده از الگوریتم‌های آماری، جهت کلی ضریب بعدی را بررسی می‌کند.</p>
+<p>به‌جای ارائه ضریب دقیق، تنها یک تصمیم ساده، سریع و کاربردی در اختیار شما قرار می‌دهد:</p>
+<div class="results">
+<div class="result over">🟢 Over +2 (بالای دو)</div>
+<div class="result under">🔴 Under -2 (پایین دو)</div>
+</div>
+<p>این روش با هدف ساده‌سازی تصمیم‌گیری و همچنین به حداقل رساندن خطا طراحی شده تا همیشه برنده باشید.</p>
+<a class="archive" href="https://t.me/+h9vQQZOtUys3NzQx" target="_blank" rel="noopener noreferrer">مشاهده آرشیو ویدیو عملکرد👾</a>
+<p class="notes-title">🔸 نکات تکمیلی:</p>
+<ul class="notes">
+<li>محدودیت افزایش سرمایه روزانه تا ۱۰ برابر می‌باشد.</li>
+<li>سقف برداشت روزانه ۴۰ میلیون تومان می‌باشد.</li>
+<li>کارمزد مجموعه از سود نهایی، بسته به نوع پلن متغییر می‌باشد.</li>
+<li>در صورت نارضایتی از عملکرد ربات، امکان عودت وجه وجود دارد.</li>
+</ul>
+</div>
+</section>
+<footer><a href="https://t.me/Bot4WinPro" target="_blank" rel="noopener noreferrer">@Bot4WinPro</a></footer>
+</main>
+</body>
+</html>
