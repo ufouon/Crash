@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>آشنایی با بازی انفجار — BOT4WIN</title>
+<style>
+:root{--text:#f4f2f8;--soft:#aaa4b8;--line:rgba(255,255,255,.09);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080012;color:var(--text)}
+body{min-height:100vh;min-height:100dvh;padding:28px 16px 38px;background-image:radial-gradient(ellipse at 16% 12%,rgba(73,24,112,.12),transparent 40%),radial-gradient(ellipse at 84% 82%,rgba(48,12,82,.10),transparent 44%),linear-gradient(145deg,#0b0018 0%,#07000f 52%,#030007 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(220,195,255,.3) .7px,transparent .95px),radial-gradient(rgba(150,105,205,.18) .55px,transparent .9px);background-size:6px 6px,13px 13px}
+.wrap{position:relative;z-index:1;width:min(100%,650px);margin:0 auto}
+header{text-align:center;margin:8px 0 23px}
+.logo{display:block;width:min(62vw,225px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 5px 18px rgba(139,109,240,.18))}
+.eyebrow{margin:0;color:var(--soft);font-size:.73rem;letter-spacing:.18em}
+h1{margin:15px 0 7px;font-size:1.45rem;font-weight:800}
+.subtitle{margin:0;color:var(--soft);font-size:.86rem;line-height:1.8}
+.content{padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
+.section{margin:0 0 21px}
+.section:last-child{margin-bottom:0}
+h2{margin:0 0 9px;color:#eee8ff;font-size:1rem;line-height:1.8}
+p{margin:0 0 10px;color:#e5e0ed;font-size:.88rem;line-height:2}
+p:last-child{margin-bottom:0}
+ul{margin:4px 0 10px;padding-right:20px;color:#e5e0ed;font-size:.88rem;line-height:2}
+.archive{display:inline-block;margin-top:3px;color:#d9caff;font-weight:800;text-decoration:none}
+.archive:hover{text-decoration:underline}
+.back{display:block;margin:20px auto 0;color:var(--soft);font-size:.83rem;text-align:center;text-decoration:none}
+footer{margin-top:22px;text-align:center;color:#80798e;font-size:.75rem}
+footer a{color:inherit;text-decoration:none}
+@media(min-width:600px){.content{padding:25px 28px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<img class="logo" src="https://raw.githubusercontent.com/ufouon/Crash/main/Futuristic%20BOT4WIN%20Logo.png" alt="BOT4WIN">
+<p class="eyebrow">BOT4WIN</p>
+<h1>آشنایی با بازی انفجار 💣</h1>
+<p class="subtitle">اطلاعات بازی و آشنایی با ربات Over & Under</p>
+</header>
+
+<article class="content">
+<section class="section">
+<h2>💣 بازی انفجار چیست؟</h2>
+<p>بازی انفجار یک بازی کازینویی آنلاین است که بر پایه‌ی تولید یک عدد تصادفی و رشد یک نمودار ساخته شده.</p>
+<p>در هر راند، ضریب از 1.00 شروع می‌شود و با سرعت بالا افزایش پیدا می‌کند… تا لحظه‌ای که ناگهان منفجر می‌شود (Crash).</p>
+</section>
+
+<section class="section">
+<h2>🎯 هدف بازیکن چیست؟</h2>
+<p>بازیکن باید قبل از انفجار دکمه‌ی برداشت را بزند.</p>
+<p>سود به این شکل محاسبه می‌شود:</p>
+<p>مبلغ شرط × ضریب برداشت = میزان سود</p>
+<p>اما اگر قبل از برداشت، نمودار منفجر شود → کل مبلغ شرط از دست می‌رود.</p>
+</section>
+
+<section class="section">
+<h2>🔍 آیا انفجار کاملاً تصادفی است؟</h2>
+<p>انفجار یک بازی «تصادفی‌سازی شده» است،</p>
+<p>اما در کوتاه‌مدت ممکن است الگوهای قابل تحلیل نشان دهد، مثل:</p>
+<ul>
+<li>توالی ضرایب</li>
+<li>سیکل‌های بالا و پایین</li>
+<li>تغییرات رفتاری الگوریتم</li>
+<li>ارتباطات احتمالی بین هش‌ها و خروجی هر دست</li>
+</ul>
+<p>و دقیقاً همین الگوها پایه‌ی کار «ربات Over & Under» هستند.</p>
+</section>
+
+<section class="section">
+<h2>🤖 نقش ربات Over & Under چیست؟</h2>
+<p>هیچ سیستمی نمی‌تواند ضریب دقیق هر دست را 100٪ پیش‌بینی کند.</p>
+<p>اما با تحلیل درستِ دیتا و بررسی روند بازی، می‌توان جهت کلیِ ضریب را تا حد خوبی تخمین زد:</p>
+<p>مثلاً:</p>
+<ul>
+<li>آیا ضریب دست بعدی بالای یک حد مشخص می‌رود؟</li>
+<li>یا در بازه‌ی پایین باقی می‌ماند؟</li>
+</ul>
+<p>این نوع پیش‌بینی ساده‌تر، واقعی‌تر و بسیار قابل‌اعتمادتر از ادعای «تشخیص عدد دقیق» است.</p>
+</section>
+
+<section class="section">
+<h2>❓ ربات Over & Under بر چه اساسی کار می‌کند؟</h2>
+<p>ربات ما سابقه‌ی دست‌ها و داده‌های هر راند را پردازش می‌کند و بر پایه‌ی الگوریتم‌های آماری و تحلیل هش‌ها (HASH / MD5)، تلاش می‌کند جهت کلیِ ضریب را پیش‌بینی کند؛ یعنی اینکه ضریبِ دست بعدی بالاتر از یک آستانه مشخص خواهد بود یا پایین‌تر می‌ماند.</p>
+<p>این ربات عدد قطعی ارائه نمی‌دهد.</p>
+<p>به‌جای آن، تنها یک تصمیم ساده و کاربردی ارائه می‌دهد: «🟢بالا» یا «🔴پایین».</p>
+<p>این رویکرد باعث می‌شود میزان خطا به‌طور قابل‌توجهی کاهش پیدا کند.</p>
+</section>
+
+<section class="section">
+<h2>🚀 معرفی تیم Bot4Win</h2>
+<p>تیم Bot4Win با همکاری گروه برنامه‌نویسی خردآوران پارس، سال‌هاست روی تحلیل الگوهای رفتاری بازی انفجار و طراحی ربات‌های پیش‌بینی‌محور کار می‌کند.</p>
+<p>هدف ما کمک به تصمیم‌گیری بهتر، کاهش ریسک، و ارائه‌ی یک ابزار واقعی برای بردهای منطقی و پایدار شماست.</p>
+<p><strong>💬 مشاهده آرشیو رضایت کاربران:</strong></p>
+<a class="archive" href="https://t.me/+rMFLvghPruxhNTVh" target="_blank" rel="noopener noreferrer">https://t.me/+rMFLvghPruxhNTVh</a>
+</section>
+</article>
+
+<a class="back" href="./home.html">بازگشت به صفحه اصلی</a>
+<footer><a href="https://t.me/Bot4WinPro" target="_blank" rel="noopener noreferrer">@Bot4WinPro</a></footer>
+</main>
+</body>
+</html>
