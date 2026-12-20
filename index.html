@@ -348,8 +348,11 @@
     text-align: center;
     direction: rtl;
     color: #fff;
-    background: #fc7303;
-    border-color: #fc7303;
+    background: linear-gradient(135deg, rgba(252,115,3,0.28), rgba(92,43,17,0.30));
+    border-color: rgba(255,154,77,0.42);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,190,140,0.16), 0 8px 26px rgba(252,115,3,0.08);
     font-size: 0.82rem;
     line-height: 1.5;
   }
@@ -401,8 +404,8 @@
     padding: 2.5rem 1.1rem 1.15rem;
     border: 1px solid rgba(252, 115, 3, 0.48);
     border-radius: 1.1rem;
-    background: #17131d;
-    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.07);
+    background: linear-gradient(145deg, rgba(48,28,18,0.97), rgba(20,17,23,0.98) 62%);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,190,140,0.10);
     text-align: center;
   }
   .license-close {
@@ -428,6 +431,48 @@
     line-height: 1.8;
   }
   .license-actions { display: flex; flex-direction: column; gap: 0.55rem; }
+  .license-code-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+    padding: 0.45rem;
+    border: 1px solid rgba(255,154,77,0.34);
+    border-radius: 0.75rem;
+    background: rgba(12,10,18,0.55);
+  }
+  .license-code-wrap input {
+    min-width: 0;
+    flex: 1;
+    height: 2.45rem;
+    border: 0;
+    outline: 0;
+    color: #fff;
+    background: transparent;
+    font: inherit;
+    font-size: 0.82rem;
+    text-align: left;
+  }
+  .license-code-wrap input::placeholder { color: rgba(255,255,255,0.48); }
+  .license-paste {
+    flex: none;
+    height: 2.35rem;
+    padding: 0 0.7rem;
+    border: 1px solid rgba(255,154,77,0.4);
+    border-radius: 0.55rem;
+    color: #fff;
+    background: rgba(252,115,3,0.18);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .license-code-label {
+    margin: 0.9rem 0 0.35rem;
+    color: var(--text-soft);
+    direction: rtl;
+    text-align: right;
+    font-size: 0.8rem;
+  }
   .license-action {
     display: flex;
     min-height: 2.5rem;
@@ -613,10 +658,15 @@
 <div class="license-modal" id="licenseModal" hidden>
   <div class="license-dialog" role="dialog" aria-modal="true" aria-labelledby="licenseMessage">
     <button class="license-close" id="licenseClose" type="button" aria-label="Close">×</button>
-    <p class="license-message" id="licenseMessage">🔒کاربر گرامی، دسترسی این بخش نیاز به لایسنس فعال دارد.</p>
+    <p class="license-message" id="licenseMessage">🔒دسترسی این بخش نیاز به لایسنس فعال دارد.</p>
     <div class="license-actions">
       <a class="license-action buy" href="#" id="buyLicense">خرید اشتراک 💳</a>
-      <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer"><strong>Support:</strong>&nbsp;@bot4winSup</a>
+      <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">👨🏻‍💻 پشتیبانی</a>
+    </div>
+    <p class="license-code-label"><strong>🔑 کد لایسنس (License):</strong></p>
+    <div class="license-code-wrap">
+      <input id="licenseCode" type="text" inputmode="text" autocomplete="off" placeholder="کد لایسنس را وارد کنید..." aria-label="License code">
+      <button class="license-paste" id="licensePaste" type="button">Paste</button>
     </div>
   </div>
 </div>
@@ -733,6 +783,18 @@
   });
   buyLicense.addEventListener('click', function (event) {
     event.preventDefault();
+  });
+  var licenseCode = document.getElementById('licenseCode');
+  var licensePaste = document.getElementById('licensePaste');
+  licensePaste.addEventListener('click', async function () {
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('Clipboard unavailable');
+      licenseCode.value = await navigator.clipboard.readText();
+      licenseCode.focus();
+    } catch (error) {
+      licenseCode.focus();
+      licenseCode.select();
+    }
   });
 
   // Ping is intentionally shown as unavailable.
