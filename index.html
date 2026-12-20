@@ -28,6 +28,7 @@
     --green-border: rgba(74, 222, 128, 0.34);
     --red-glass: rgba(239, 68, 68, 0.14);
     --red-border: rgba(248, 113, 113, 0.34);
+    --license-orange: #fc7303;
 
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     --row-ms: 380ms;
@@ -273,8 +274,8 @@
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 6px rgba(74, 222, 128, 0.45);
+    background: #ef4444;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.5);
     animation: blink 2.4s ease-in-out infinite;
   }
   @keyframes blink {
@@ -339,6 +340,19 @@
   }
   .history-list li.green .chip { background: var(--green-glass); border-color: var(--green-border); }
   .history-list li.red .chip { background: var(--red-glass); border-color: var(--red-border); }
+  .history-list li.license-lock .chip {
+    min-height: 3.2rem;
+    height: auto;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    direction: rtl;
+    color: #fff;
+    background: #fc7303;
+    border-color: #fc7303;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
   .history-list li:last-child .chip { margin-bottom: 0; }
   .history-list li.leave .chip { margin-bottom: 0; }
 
@@ -365,6 +379,71 @@
     cursor: default;
   }
   .tg svg { width: 1.15rem; height: 1.15rem; flex: none; }
+
+
+  /* ---------- License notice modal ---------- */
+  .license-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(0, 0, 0, 0.68);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  .license-modal[hidden] { display: none; }
+  .license-dialog {
+    position: relative;
+    width: min(100%, 21rem);
+    padding: 2.5rem 1.1rem 1.15rem;
+    border: 1px solid rgba(252, 115, 3, 0.48);
+    border-radius: 1.1rem;
+    background: #17131d;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.07);
+    text-align: center;
+  }
+  .license-close {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.7rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    color: var(--text-soft);
+    background: rgba(255,255,255,0.05);
+    font: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .license-message {
+    margin: 0 0 1.1rem;
+    color: var(--text);
+    direction: rtl;
+    font-size: 0.94rem;
+    line-height: 1.8;
+  }
+  .license-actions { display: flex; flex-direction: column; gap: 0.55rem; }
+  .license-action {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0.7rem;
+    color: var(--text);
+    background: rgba(255,255,255,0.055);
+    font: inherit;
+    font-size: 0.82rem;
+    text-decoration: none;
+    direction: rtl;
+  }
+  .license-action.buy { border-color: rgba(252,115,3,0.5); background: rgba(252,115,3,0.14); }
 
   /* ---------- Desktop: interaction left, history right ---------- */
   @media (min-width: 900px) {
@@ -510,7 +589,7 @@
     </section>
     <button class="bet" id="betBtn" type="button">Bet 💣</button>
     <div class="status-row">
-      <div class="glass status" title="Decorative indicator, not a live measurement"><span class="dot" aria-hidden="true"></span><span>Status: Online</span></div>
+      <div class="glass status" title="Status: Offline"><span class="dot" aria-hidden="true"></span><span>Status: Offline</span></div>
       <div class="glass status" id="ping" title="Decorative indicator, not a live measurement">Ping: — ms</div>
     </div>
   </main>
@@ -531,6 +610,17 @@
   </footer>
 </div>
 
+<div class="license-modal" id="licenseModal" hidden>
+  <div class="license-dialog" role="dialog" aria-modal="true" aria-labelledby="licenseMessage">
+    <button class="license-close" id="licenseClose" type="button" aria-label="Close">×</button>
+    <p class="license-message" id="licenseMessage">🔒کاربر گرامی، دسترسی این بخش نیاز به لایسنس فعال دارد.</p>
+    <div class="license-actions">
+      <a class="license-action buy" href="#" id="buyLicense">خرید اشتراک 💳</a>
+      <a class="license-action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer"><strong>Support:</strong>&nbsp;@bot4winSup</a>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -539,7 +629,7 @@
     over:  { text: '🟢 Over +2',  cls: 'green' },
     under: { text: '🔴 Under -2', cls: 'red' }
   };
-  var HISTORY_SIZE = 5;
+  var HISTORY_SIZE = 1;
   var LOADING_MS = 1500;
   var COOLDOWN_MS = 3000;
   var ROW_MS = 380;
@@ -565,28 +655,16 @@
     return bit === 0 ? RESULTS.over : RESULTS.under;
   }
 
-  var history = [];
-  for (var i = 0; i < HISTORY_SIZE; i++) history.push(randomResult());
+  var history = [{ cls: 'license-lock', text: '🔒دسترسی این بخش نیاز به لایسنس فعال دارد.' }];
 
   function buildRow(r) {
     var li = document.createElement('li');
-    li.className = r.cls;
+    li.className = 'license-lock';
     var clip = document.createElement('div');
     clip.className = 'clip';
     var chip = document.createElement('div');
     chip.className = 'chip';
-    var emoji = document.createElement('span');
-    emoji.className = 'result-emoji';
-    emoji.textContent = r.cls === 'green' ? '🟢' : '🔴';
-    var label = document.createElement('span');
-    label.className = 'result-label';
-    label.textContent = r.cls === 'green' ? 'Over' : 'Under';
-    var value = document.createElement('span');
-    value.className = 'result-value';
-    value.textContent = r.cls === 'green' ? '+2' : '-2';
-    chip.appendChild(emoji);
-    chip.appendChild(label);
-    chip.appendChild(value);
+    chip.textContent = r.text || '🔒دسترسی این بخش نیاز به لایسنس فعال دارد.';
     clip.appendChild(chip);
     li.appendChild(clip);
     return li;
@@ -633,55 +711,34 @@
     resultText.innerHTML = 'Processing<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>';
   }
 
-  function showResult(r) {
-    resultBox.className = 'glass result ' + r.cls;
-    resultText.className = 'result-text';
-    void resultText.offsetWidth; // restart animation
+  function showResult() {
+    resultBox.className = 'glass result';
     resultText.className = 'result-text enter';
-    var emoji = document.createElement('span');
-    emoji.className = 'result-emoji';
-    emoji.textContent = r.cls === 'green' ? '🟢' : '🔴';
-    var label = document.createElement('span');
-    label.className = 'result-label';
-    label.textContent = r.cls === 'green' ? 'Over' : 'Under';
-    var value = document.createElement('span');
-    value.className = 'result-value';
-    value.textContent = r.cls === 'green' ? '+2' : '-2';
-    resultText.replaceChildren(emoji, label, value);
-    pushHistory(r);
+    resultText.textContent = '❌ NONE';
   }
 
+  var licenseModal = document.getElementById('licenseModal');
+  var licenseClose = document.getElementById('licenseClose');
+  var buyLicense = document.getElementById('buyLicense');
+
   btn.addEventListener('click', function () {
-    if (busy || btn.disabled) return;
-    busy = true;
-    btn.disabled = true;
-    clearTimers();
-    showLoading();
-
-    timers.push(setTimeout(function () {
-      showResult(randomResult());
-    }, LOADING_MS));
-
-    timers.push(setTimeout(function () {
-      btn.disabled = false;
-      busy = false;
-      timers = [];
-    }, COOLDOWN_MS));
+    showResult();
+    licenseModal.hidden = false;
+  });
+  licenseClose.addEventListener('click', function () {
+    licenseModal.hidden = true;
+  });
+  licenseModal.addEventListener('click', function (event) {
+    if (event.target === licenseModal) licenseModal.hidden = true;
+  });
+  buyLicense.addEventListener('click', function (event) {
+    event.preventDefault();
   });
 
-  // Decorative ping value: one random whole number (24-173) per page load, then stable.
+  // Ping is intentionally shown as unavailable.
   var pingEl = document.getElementById('ping');
-  var ping = Math.floor(Math.random() * (173 - 24 + 1)) + 24;
-  var pingLabel = document.createElement('span');
-  pingLabel.className = 'ping-label';
-  pingLabel.textContent = 'Ping:';
-  var pingNumber = document.createElement('span');
-  pingNumber.className = 'ping-number';
-  pingNumber.textContent = String(ping);
-  var pingUnit = document.createElement('span');
-  pingUnit.className = 'ping-unit';
-  pingUnit.textContent = 'ms';
-  pingEl.replaceChildren(pingLabel, pingNumber, pingUnit);
+  pingEl.textContent = 'Ping: -';
+
 
   renderHistory();
 })();
