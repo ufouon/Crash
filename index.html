@@ -577,6 +577,13 @@
     box-shadow: inset 0 1px 0 rgba(255,160,160,0.06);
     cursor: default;
   }
+  .license-check.success {
+    color: #dcffe8;
+    border-color: rgba(74,222,128,0.5);
+    background: rgba(34,197,94,0.14);
+    box-shadow: inset 0 1px 0 rgba(190,255,210,0.1);
+    cursor: default;
+  }
   .license-check.shake { animation: licenseFieldShake 500ms ease-in-out; }
   @keyframes licenseFieldShake {
     0%, 100% { transform: translateX(0); filter: blur(0); }
@@ -974,13 +981,14 @@ body.page-leaving {
 
   var licenseCheck = document.getElementById('licenseCheck');
   var licenseCheckTimer = null;
+  var APPROVED_LICENSE_CODE = 'M8RP-47XZ-K2VN-9QTC';
 
   function updateLicenseCheckState() {
     if (licenseCheckTimer) return;
     var hasCode = licenseCode.value.trim().length > 0;
     licenseCheck.disabled = !hasCode;
     licenseCheck.classList.toggle('ready', hasCode);
-    licenseCheck.classList.remove('error', 'shake', 'loading');
+    licenseCheck.classList.remove('error', 'success', 'shake', 'loading');
     licenseCheck.textContent = 'بررسی';
   }
 
@@ -988,19 +996,25 @@ body.page-leaving {
   licenseCheck.addEventListener('click', function () {
     if (!licenseCode.value.trim() || licenseCheckTimer) return;
 
+    var isApproved = licenseCode.value.trim() === APPROVED_LICENSE_CODE;
     licenseCheck.disabled = true;
-    licenseCheck.classList.remove('ready', 'error', 'shake');
+    licenseCheck.classList.remove('ready', 'error', 'success', 'shake');
     licenseCheck.classList.add('loading');
     licenseCheck.innerHTML = '<span class="license-check-dots" aria-label="در حال بررسی"><span>.</span><span>.</span><span>.</span></span>';
 
     licenseCheckTimer = setTimeout(function () {
       licenseCheckTimer = null;
       licenseCheck.classList.remove('loading');
-      licenseCheck.classList.add('error', 'shake');
-      licenseCheck.textContent = 'کد لایسنس یافت نشد';
-      setTimeout(function () {
-        licenseCheck.classList.remove('shake');
-      }, 520);
+      if (isApproved) {
+        licenseCheck.classList.add('success');
+        licenseCheck.textContent = 'لایسنس با موفقیت تأیید شد ✅';
+      } else {
+        licenseCheck.classList.add('error', 'shake');
+        licenseCheck.textContent = 'کد لایسنس یافت نشد';
+        setTimeout(function () {
+          licenseCheck.classList.remove('shake');
+        }, 520);
+      }
     }, 2000);
   });
 
