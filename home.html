@@ -57,9 +57,33 @@ body.page-leaving {
   body.page-leaving { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
+
+/* Contextual return button: only shown after entering from Bot4Win Panel */
+.panel-back-link{position:fixed;top:16px;left:16px;z-index:20;display:none;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid rgba(210,185,255,.25);border-radius:12px;background:rgba(35,24,52,.78);color:#f3ecff;text-decoration:none;font:600 13px inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.24);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .2s,transform .18s}
+.panel-back-link:hover{background:rgba(76,51,110,.88)}
+.panel-back-link:active{transform:scale(.97)}
+.panel-back-link svg{width:17px;height:17px}
+@media(max-width:520px){.panel-back-link{top:12px;left:12px;min-height:39px;padding:0 11px;font-size:12px}}
 </style>
 </head>
 <body>
+<a class="panel-back-link" id="panelBackLink" href="https://ufouon.github.io/Bot4Win-Panel/home.html" aria-label="بازگشت به پنل کاربری">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  <span>بازگشت به پنل</span>
+</a>
+<script>
+(function(){
+  var key='bot4winPanelCrashEntry';
+  try{
+    var enteredAt=Number(sessionStorage.getItem(key)||0);
+    sessionStorage.removeItem(key);
+    if(enteredAt && Date.now()-enteredAt>=0 && Date.now()-enteredAt<15000){
+      var backLink=document.getElementById('panelBackLink');
+      if(backLink) backLink.style.display='inline-flex';
+    }
+  }catch(error){}
+})();
+</script>
 <main class="wrap">
 <header>
 <img class="logo" src="https://raw.githubusercontent.com/ufouon/Crash/main/Futuristic%20BOT4WIN%20Logo.png" alt="BOT4WIN">
