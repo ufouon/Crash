@@ -79,10 +79,14 @@ body.page-leaving {
   var key='bot4winPanelCrashEntry';
   try{
     var enteredAt=Number(sessionStorage.getItem(key)||0);
-    sessionStorage.removeItem(key);
-    if(enteredAt && Date.now()-enteredAt>=0 && Date.now()-enteredAt<15000){
+    if(enteredAt){
       var backLink=document.getElementById('panelBackLink');
-      if(backLink) backLink.style.display='grid';
+      if(backLink){
+        backLink.style.display='grid';
+        backLink.addEventListener('click',function(){
+          sessionStorage.removeItem(key);
+        },{once:true});
+      }
     }
   }catch(error){}
 })();
