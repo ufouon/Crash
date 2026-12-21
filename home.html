@@ -59,11 +59,11 @@ body.page-leaving {
 
 
 /* Contextual return button: only shown after entering from Bot4Win Panel */
-.panel-back-link{position:fixed;top:16px;left:16px;z-index:20;display:none;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.055);color:#eee8ff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .18s,transform .18s var(--ease)}
+.panel-back-link{position:absolute;top:0;left:0;right:auto;z-index:2;display:none;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.055);color:#eee8ff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .18s,transform .18s var(--ease)}
 .panel-back-link:hover{background:rgba(139,109,240,.16)}
-.panel-back-link:active{transform:scale(.97)}
+.panel-back-link:active{transform:scale(.96)}
+.panel-back-link:focus-visible{outline:2px solid #c9a8ff;outline-offset:3px}
 .panel-back-link svg{width:20px;height:20px;display:block}
-@media(max-width:520px){.panel-back-link{top:12px;left:12px;width:39px;height:39px}}
 </style>
 </head>
 <body>
@@ -78,7 +78,7 @@ body.page-leaving {
     sessionStorage.removeItem(key);
     if(enteredAt && Date.now()-enteredAt>=0 && Date.now()-enteredAt<15000){
       var backLink=document.getElementById('panelBackLink');
-      if(backLink) backLink.style.display='inline-flex';
+      if(backLink) backLink.style.display='grid';
     }
   }catch(error){}
 })();
