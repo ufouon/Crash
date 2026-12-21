@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>خرید اشتراک — BOT4WIN Poop V.5</title>
+<style>
+:root{--text:#f4f2f8;--soft:#aaa4b8;--orange:#fc7303;--line:rgba(255,255,255,.09);--ease:cubic-bezier(.22,.61,.36,1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080012;color:var(--text)}
+body{min-height:100vh;min-height:100dvh;padding:28px 16px 36px;background-image:radial-gradient(ellipse at 16% 12%,rgba(73,24,112,.12),transparent 40%),radial-gradient(ellipse at 84% 82%,rgba(48,12,82,.10),transparent 44%),linear-gradient(145deg,#0b0018 0%,#07000f 52%,#030007 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:radial-gradient(rgba(220,195,255,.3) .7px,transparent .95px),radial-gradient(rgba(150,105,205,.18) .55px,transparent .9px);background-size:6px 6px,13px 13px}
+.wrap{position:relative;z-index:1;width:min(100%,520px);margin:0 auto}
+.home-button{position:absolute;top:0;left:0;right:auto;z-index:2;display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eee8ff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:background .18s,transform .18s var(--ease)}
+.home-button:hover{background:rgba(139,109,240,.16)}
+.home-button:active{transform:scale(.96)}
+.home-button:focus-visible{outline:2px solid #c9a8ff;outline-offset:3px}
+.home-button svg{width:20px;height:20px;display:block}
+header{text-align:center;margin:0 0 25px;padding-top:5px}
+.logo{display:block;width:min(62vw,230px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 5px 18px rgba(139,109,240,.18))}
+.eyebrow{margin:0;color:var(--soft);font-size:.73rem;letter-spacing:.18em}
+h1{margin:15px 0 7px;font-size:1.55rem;font-weight:800}
+.sub{margin:0;color:var(--soft);font-size:.88rem;line-height:1.9}
+.section-title{margin:0 0 13px;font-size:1rem;font-weight:750}
+.plans{display:grid;gap:12px}
+.plan{position:relative;padding:17px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.055)}
+.plan.pro{border-color:rgba(115,153,255,.34);background:linear-gradient(135deg,rgba(74,105,190,.13),rgba(255,255,255,.035))}
+.plan.elite{border-color:rgba(252,115,3,.35);background:linear-gradient(135deg,rgba(252,115,3,.11),rgba(255,255,255,.035))}
+.plan.pro{background:linear-gradient(135deg,rgba(90,125,225,.25),rgba(65,85,155,.16));border-color:rgba(145,170,255,.52);box-shadow:inset 0 1px 0 rgba(220,230,255,.12),0 8px 26px rgba(85,115,220,.08)}
+.plan-tag.popular{align-self:auto;margin-left:auto;margin-right:0;order:2;direction:rtl;text-align:right;color:#f4f0ff;background:rgba(130,150,255,.18);border-color:rgba(165,180,255,.42);font-weight:750}
+.plan-head{justify-content:flex-start}
+.plan-name{direction:ltr;unicode-bidi:isolate;text-align:left;margin-right:auto}
+.plan-tag{direction:rtl;text-align:right}
+.price{direction:ltr;text-align:right}
+.usdt{direction:rtl;text-align:right}
+.send-proof{margin:10px 0 0;padding:12px 13px;border:1px solid rgba(139,109,240,.25);border-radius:11px;background:rgba(139,109,240,.08);color:#e5dcff;text-align:center;font-size:.82rem;line-height:1.9}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.plan-name{font-size:1.02rem;font-weight:800}
+.plan-tag{font-size:.7rem;color:var(--soft);padding:5px 9px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.035)}
+.price{font-size:1.35rem;font-weight:850;letter-spacing:-.02em;direction:rtl}
+.usdt{margin-top:3px;color:var(--soft);font-size:.8rem;direction:ltr;text-align:right}
+.details{display:flex;gap:18px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);color:#d8d3e2;font-size:.82rem}
+.details strong{color:#fff;margin-inline-start:4px}
+.payment{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.payment-title{margin:0 0 8px;font-size:1rem;font-weight:800}
+.payment-intro{margin:0 0 14px;color:var(--soft);font-size:.83rem;line-height:1.9}
+.note{padding:12px 13px;border:1px solid rgba(252,115,3,.27);border-radius:11px;background:rgba(252,115,3,.07);font-size:.82rem;line-height:1.95}
+.note strong{color:#ffe0c8}
+.note ul{margin:6px 0 0;padding-right:18px}
+.wallet-label{margin:17px 0 7px;font-size:.83rem;font-weight:750}
+.wallet{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(0,0,0,.2);direction:ltr}
+.wallet code{flex:1;min-width:0;overflow-wrap:anywhere;color:#f5e9ff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.75rem;line-height:1.7}
+.copy{flex:none;padding:8px 11px;border:1px solid rgba(252,115,3,.36);border-radius:8px;color:#ffe8d7;background:rgba(252,115,3,.13);font:inherit;font-size:.75rem;cursor:pointer}
+.activation{margin:14px 0 0;text-align:center;color:#e8dff2;font-size:.84rem;font-weight:700}
+.actions{display:grid;gap:10px;margin-top:14px}
+.action{display:flex;align-items:center;justify-content:center;min-height:46px;padding:11px 15px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:rgba(255,255,255,.055);font:inherit;font-size:.85rem;font-weight:700;text-decoration:none;transition:transform .18s var(--ease)}
+.action:active,.copy:active{transform:scale(.985)}
+.action.primary{border-color:rgba(74,222,128,.38);background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(16,120,67,.14));color:#eafff0}
+.back{display:block;margin:20px auto 0;color:var(--soft);font-size:.82rem;text-align:center;text-decoration:none}
+footer{margin-top:22px;text-align:center;color:#80798e;font-size:.75rem}
+@media(min-width:560px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.plan{padding:15px 13px}.plan-head{align-items:flex-start;flex-direction:column;gap:7px}.price{font-size:1.12rem}.usdt{font-size:.75rem}.details{gap:7px;flex-direction:column;font-size:.78rem}}
+/* Keep the Pro title and popularity badge on opposite edges at every screen size. */
+.plan.pro .plan-head{direction:ltr;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.plan.pro .plan-name{direction:ltr;text-align:left;margin:0;order:0}
+.plan.pro .plan-tag.popular{direction:rtl;text-align:right;margin:0;align-self:center;order:1}
+
+/* Smooth transitions between site pages */
+@keyframes sitePageEnter {
+  from { opacity: .68; transform: translateY(7px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+body { animation: sitePageEnter 380ms cubic-bezier(.22,.61,.36,1) both; }
+body.page-leaving {
+  opacity: .45;
+  transform: translateY(-5px);
+  filter: blur(2px);
+  transition: opacity 180ms ease, transform 180ms ease, filter 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  body.page-leaving { opacity: 1; transform: none; filter: none; transition: none; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="home-button" href="./home.html" aria-label="رفتن به صفحه اصلی" title="صفحه اصلی">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+</a>
+<header>
+<img class="logo" src="https://raw.githubusercontent.com/ufouon/Crash/main/Futuristic%20BOT4WIN%20Logo.png" alt="BOT4WIN">
+<p class="eyebrow">POOP V.5</p>
+<h1>تعرفه اشتراک ربات پوپ 💩</h1>
+<p class="sub">Individual Plan · پلن مناسب خود را انتخاب کنید.</p>
+</header>
+
+<section aria-labelledby="plansTitle">
+<h2 class="section-title" id="plansTitle">⚙️ پلن‌های اشتراک</h2>
+<div class="plans">
+<article class="plan starter">
+<div class="plan-head"><span class="plan-name">🔸 Starter | پایه</span></div>
+<div class="price">19 USDT</div>
+<div class="usdt">≈ ۵٬۶۹۰٬۰۰۰ تومان</div>
+<div class="details"><span>مدت اشتراک: <strong>۳ روز</strong></span><span>کارمزد: <strong>۹٪</strong></span></div>
+</article>
+<article class="plan pro">
+<div class="plan-head"><span class="plan-name">🔹 Pro | حرفه‌ای</span><span class="plan-tag popular">محبوب‌ترین ⭐️</span></div>
+<div class="price">39 USDT</div>
+<div class="usdt">≈ ۱۱٬۵۹۰٬۰۰۰ تومان</div>
+<div class="details"><span>مدت اشتراک: <strong>۷ روز</strong></span><span>کارمزد: <strong>۵٪</strong></span></div>
+</article>
+<article class="plan elite">
+<div class="plan-head"><span class="plan-name">🔸 Elite | ویژه</span></div>
+<div class="price">99 USDT</div>
+<div class="usdt">≈ ۲۹٬۳۹۰٬۰۰۰ تومان</div>
+<div class="details"><span>مدت اشتراک: <strong>۱۴ روز</strong></span><span>کارمزد: <strong>۰٪</strong></span></div>
+</article>
+</div>
+</section>
+
+<section class="payment" aria-labelledby="paymentTitle">
+<h2 class="payment-title" id="paymentTitle">💳 روش پرداخت (Crypto Only)</h2>
+<p class="payment-intro">برای افزایش امنیت و سهولت در انجام تراکنش‌ها، پرداخت‌ها تنها از طریق ارزهای دیجیتال پذیرفته می‌شود.</p>
+<div class="note">
+<strong>🔹 نکات پرداخت:</strong>
+<ul>
+<li>پرداخت‌ها فقط از طریق ارز تتر (USDT) پذیرفته می‌شود.</li>
+<li>هنگام انتقال، حتماً شبکه <strong>BEP20 (BSC)</strong> را انتخاب کنید.</li>
+<li>مسئولیت هرگونه اشتباه در انتخاب شبکه و صحت آدرس ولت به عهده پرداخت‌کننده است.</li>
+</ul>
+</div>
+<p class="wallet-label">آدرس ولت تتر BEP20 (BSC):</p>
+<div class="wallet">
+<code id="walletAddress">0x6f4cCd74bEA6CC0aCfdF690dE2C2f3AC1455A35E</code>
+<button class="copy" id="copyWallet" type="button">کپی آدرس</button>
+</div>
+<p class="activation">⏳ زمان تقریبی فعال‌سازی: ۳۰ دقیقه</p>
+<p class="send-proof">پس از انتخاب پلن، پرداخت را انجام داده و هش (TXID) یا رسید تراکنش را برای پشتیبانی ارسال کنید.</p>
+<div class="actions">
+<a class="action primary" href="https://t.me/+Wdm7hn278Q80ZTgx" target="_blank" rel="noopener noreferrer">مشاهده راهنمای پرداخت</a>
+<a class="action" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">ارتباط با پشتیبانی 📨</a>
+</div>
+</section>
+
+<footer><a href="https://t.me/Bot4WinPro" target="_blank" rel="noopener noreferrer">@Bot4WinPro</a></footer>
+</main>
+<script>
+(function(){
+var button=document.getElementById('copyWallet');
+var address=document.getElementById('walletAddress').textContent.trim();
+button.addEventListener('click',async function(){
+try{
+await navigator.clipboard.writeText(address);
+button.textContent='کپی شد ✓';
+}catch(error){
+var field=document.createElement('textarea');
+field.value=address;field.style.position='fixed';field.style.opacity='0';
+document.body.appendChild(field);field.select();
+try{document.execCommand('copy');button.textContent='کپی شد ✓';}
+catch(copyError){button.textContent='کپی ناموفق';}
+document.body.removeChild(field);
+}
+setTimeout(function(){button.textContent='کپی آدرس';},1800);
+});
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch (_) { return; }
+    if (url.origin !== window.location.origin || url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+    if (url.origin !== window.location.origin || url.href === window.location.href) return;
+    event.preventDefault();
+    document.body.classList.add('page-leaving');
+    window.setTimeout(function () { window.location.href = url.href; }, 180);
+  });
+})();
+</script>
+
+</body>
+</html>
