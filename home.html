@@ -102,7 +102,7 @@ body.page-leaving {
 
 <nav class="actions" aria-label="دسترسی سریع">
 <a class="action enter" href="./index.html">ورود به ربات 💣</a>
-<a class="action login-panel" href="https://ufouon.github.io/Bot4Win-Panel/login.html">ورود به پنل کاربری</a>
+<a class="action login-panel" id="panelLoginLink" href="https://ufouon.github.io/Bot4Win-Panel/login.html">ورود به پنل کاربری</a>
 <a class="action buy" href="./subscription.html">خرید اشتراک 💳</a>
 <a class="action support" href="https://t.me/bot4winSup" target="_blank" rel="noopener noreferrer">پشتیبانی 📨</a>
 </nav>
@@ -130,6 +130,17 @@ body.page-leaving {
 <a class="action" href="./about-crash.html" style="margin-top:16px">💣 بازی انفجار چیست؟</a>
 <footer><a href="https://t.me/Bot4WinPro" target="_blank" rel="noopener noreferrer">@Bot4WinPro</a></footer>
 </main>
+
+
+<script>
+(function(){
+  var link=document.getElementById('panelLoginLink');
+  if(!link) return;
+  link.addEventListener('click',function(){
+    try{sessionStorage.setItem('bot4winPanelEntrySource','crash-home');}catch(error){}
+  });
+})();
+</script>
 
 <script>
 (function () {
